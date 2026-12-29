@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rodie</title>
+<meta name="description" content="Jurnal pe bifate, tipare și raport pentru medic în perimenopauză și menopauză. Datele rămân pe dispozitivul tău.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#b0183b"><meta name="apple-mobile-web-app-title" content="Rodie">
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Yeseva One";font-display:swap;src:url(yeseva-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Yeseva One";font-display:swap;src:url(yeseva-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16070c);--soft:light-dark(#fdebec,#2a0f18);--ink:light-dark(#2c0a14,#fbe6e6);--mut:light-dark(#74505a,#cda6ae);--line:light-dark(#f0cdd1,#4a2430);--rod:light-dark(#b0183b,#7a1230);--act:light-dark(#a51436,#ff93a3);--on:light-dark(#fff,#2c0a14);--sun:#ffb938;--leaf:light-dark(#1f5a46,#86d3b3);--l0:light-dark(#fbdcdc,#3c1a24);--l1:light-dark(#f7a3a8,#87394a);--l2:light-dark(#dc3a58,#dd4f6b);--l3:light-dark(#6d0a25,#ffbdb3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:1.75rem}h3{font-size:1.06rem;line-height:1.3;margin:0}p{margin:0;max-width:68ch}a{color:var(--act)}
+.w{width:min(100% - 32px,980px);margin-inline:auto}.st{display:grid;gap:14px}section.b{padding-block:34px}section.b+section.b{border-top:1px solid var(--line)}
+.soft{background:var(--soft)}.m{color:var(--mut)}.s{font-size:.9rem}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:12px;padding:8px 14px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.p{background:var(--act);color:var(--on);font-weight:600}.o{border:1.5px solid var(--act);color:var(--act);font-weight:600}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:46px;font-size:max(16px,1rem);padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+.g2{display:grid;gap:16px 32px}@media(min-width:760px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ch{border:1.5px solid var(--line);background:var(--bg);padding:8px 13px;border-radius:22px;text-align:start;line-height:1.25;font-weight:500}
+.ch[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+.card{background:var(--soft);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}.soft .card{background:var(--bg)}
+details>summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";width:9px;height:9px;border:solid var(--act);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:6px;flex:none}details[open]>summary::after{transform:rotate(225deg)}
+details.a{border-top:1px solid var(--line)}details.a>div{padding:2px 0 18px;display:grid;gap:10px}
+ul,ol{margin:0;padding-inline-start:1.25em;display:grid;gap:6px;max-width:68ch}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:light-dark(#b0183b,#7a1230);color:#fff}header .w{display:flex;align-items:center;gap:8px;padding-block:10px}
+header b{font:400 1.5rem "Yeseva One",serif;margin-inline-end:auto}header button{color:#fff;font-weight:600}
+#sos{background:var(--sun);color:#2c0a14}#demo{background:var(--sun);color:#2c0a14}#demo .w{display:flex;align-items:center;gap:10px;padding-block:6px;font-weight:600}#demo span{flex:1}#demo button{text-decoration:underline;font-weight:700}
+</style>
+<header><div class="w"><b>Rodie</b><button id="sos" data-a="sos">Bufeu acum</button><button data-a="set" aria-label="Setări"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:block"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></header>
+<div id="demo" hidden><div class="w"><span>Date demonstrative, inventate. Nu se salvează nimic.</span><button data-a="demo0">Închide demo</button></div></div>
+
+<main>
+<div id="azi" class="v">
+<style>
+.hero{background:light-dark(#b0183b,#7a1230);color:#fff;padding-block:14px 26px}.hero .w{display:grid;gap:6px 28px}
+.hero h1{font-size:clamp(2rem,7vw,3.1rem)}.hero svg{width:100%;max-width:330px;margin:auto;display:block}.hero .sd{cursor:pointer}
+.nav button{color:#fff;border:1.5px solid #ffffff80;font-weight:600}.nav button:disabled{opacity:.35}
+.md{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.md button{padding:8px 2px;background:#ffffff1f;color:#fff;font-weight:600;font-size:.88rem;line-height:1.15;min-height:58px}.md button[aria-pressed=true]{background:var(--sun);color:#2c0a14}
+@media(min-width:700px){.hero .w{grid-template-columns:minmax(0,1fr) 330px;align-items:center}.hero svg{grid-column:2;grid-row:1/4}}
+.sy{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.4rem),1fr));gap:8px}
+.sy button{border:1.5px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;line-height:1.2;font-weight:500;padding:9px 12px;min-height:52px}
+.sy i{display:flex;gap:3px;flex:none}.sy i::before,.sy i::after,.sy i{content:""}.sy i u{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.sy [data-l="1"]{background:var(--l0);border-color:var(--l1)}.sy [data-l="2"]{background:var(--l1);border-color:var(--l2);color:light-dark(#2c0a14,#fff)}.sy [data-l="3"]{background:var(--l3);border-color:var(--l3);color:light-dark(#fff,#2c0a14)}
+.sy [data-l="1"] u:nth-child(-n+1),.sy [data-l="2"] u:nth-child(-n+2),.sy [data-l="3"] u{background:currentColor}
+.cnt{display:flex;align-items:center;gap:6px}.cnt button{width:48px;border:1.5px solid var(--act);color:var(--act);font-size:1.4rem;padding:0;line-height:1}.cnt output{min-width:2.2em;text-align:center;font:1.7rem "Yeseva One",serif}
+.pill{margin-inline-start:auto;font-size:.9rem;color:var(--act)}
+</style>
+<div class="hero"><div class="w">
+<div><h1 id="dt">Azi</h1><p id="dsub">Fiecare sămânță e o zi din ultimele 30. Azi e în centru.</p></div>
+<svg id="fruit" viewBox="0 0 340 346" role="group" aria-label="Rodia ultimelor 30 de zile"></svg>
+<div class="st" style="gap:10px"><div class="row nav"><button data-a="day" data-n="-1">Ziua dinainte</button><button data-a="day" data-n="1" id="nx">Ziua următoare</button></div>
+<strong id="mq">Cum a fost ziua?</strong><div class="md" id="mood"></div><span class="s">Într-o zi grea ajunge doar atât. Se salvează singur.</span></div>
+</div></div>
+<div id="onb"></div>
+<section class="b w st"><div class="row sp"><h2>Simptome</h2><div class="row"><button class="o" data-a="same">Ca ieri</button><button class="o" data-a="none" id="none">Fără simptome</button></div></div>
+<p class="m s">Atinge o dată pentru ușor, de două ori pentru moderat, de trei ori pentru sever. A patra atingere șterge.</p><div id="sym"></div></section>
+<section class="b w g2">
+<div class="st"><h2>Bufeuri și somn</h2><div class="row sp"><h3>Câte bufeuri ai avut?</h3><div class="cnt"><button data-a="hf" data-n="-1" aria-label="Scade un bufeu">−</button><output id="hf">0</output><button data-a="hf" data-n="1" aria-label="Adaugă un bufeu">+</button></div></div><h3>Cât ai dormit azi-noapte?</h3><div class="row" id="slp"></div></div>
+<div class="st"><h2>Sângerare</h2><div class="row" id="bl"></div><p class="m s">Orice interval e în regulă de notat: 14 zile, 40 de zile sau trei luni. Rodie nu calculează ovulația și nu prezice menstruația.</p></div></section>
+<section class="b w st"><h2>Stări</h2><div class="row" id="emo"></div></section>
+<section class="b w st"><h2>Ce a avut ziua în ea</h2><p class="m s">Din acestea ies legăturile cu simptomele tale.</p><div id="fac" class="st"></div></section>
+<section class="b w st"><h2>Tratament luat azi</h2><div id="mtoday" class="row"></div></section>
+</div>
+
+<div id="tipare" class="v" hidden>
+<style>
+.ttl{background:var(--soft);padding-block:26px}.ttl h1{font-size:clamp(1.8rem,6vw,2.8rem);max-width:22ch}
+.hm{display:grid;gap:12px}.hm>div{display:grid;gap:4px 14px}.hm .c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}.hm .c i{height:26px;border-radius:4px;background:var(--l0)}.hm .c i.n{background:none;border:1px dashed var(--line)}
+@media(min-width:760px){.hm>div{grid-template-columns:230px minmax(0,1fr);align-items:center}}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem;color:var(--mut)}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:5px;vertical-align:-2px}
+.br{display:grid;gap:5px}.br div{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:.92rem}.br i{display:block;height:16px;border-radius:4px;background:var(--l2);min-width:3px}.br i.x{background:var(--l1)}.br b{text-align:end}
+.cy{display:grid;gap:8px}.cy>div{display:grid;grid-template-columns:4.8em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:.92rem}.cy i{display:flex;height:26px;border-radius:6px;background:var(--l0);overflow:hidden;font-style:normal;align-items:center}.cy i u{height:100%;background:var(--l2);flex:none}.cy span:last-child{font-weight:600}
+</style>
+<div class="ttl"><div class="w st"><h1 id="find">Tipare</h1><div class="row" id="rng"></div></div></div>
+<section class="b w st"><h2>Cum se mișcă simptomele</h2><div class="hm" id="heat"></div><div class="key"><span><i style="background:var(--l0)"></i>absent</span><span><i style="background:var(--l1)"></i>ușor</span><span><i style="background:var(--l2)"></i>moderat</span><span><i style="background:var(--l3)"></i>sever</span><span><i style="border:1px dashed var(--mut)"></i>nenotat</span></div></section>
+<section class="b w st"><h2>Legături găsite</h2><p class="m s">Comparăm intensitatea medie (0–3) în zilele cu și fără un obicei. Pentru simptomele de noapte ne uităm la ziua dinainte. Arată o asociere în datele tale, nu o cauză.</p><div id="links" class="g2"></div></section>
+<section class="b w st"><h2>Ciclul tău</h2><div id="cyc" class="g2"></div></section>
+<section class="b w st"><div class="row sp"><h2>Tratamente și suplimente</h2><button class="p" data-a="med">Adaugă</button></div><div id="meds" class="g2"></div></section>
+</div>
+
+<div id="medic" class="v" hidden>
+<style>.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.fig b{display:block;font:400 2.1rem/1.1 "Yeseva One",serif;color:var(--act)}
+.flag{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:var(--sun);color:#2c0a14}
+.q label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.q input{width:22px;height:22px;margin:1px 0 0;accent-color:light-dark(#a51436,#ff93a3)}.q small{display:block;color:var(--mut);font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:end}th:first-child,td:first-child{text-align:start}th{font-weight:600;color:var(--mut)}</style>
+<div class="ttl"><div class="w st"><h1>Pregătit pentru 15 minute la medic</h1><div class="row" id="rr"></div><div class="row"><button class="p" data-a="pdf" id="pdf">Descarcă raportul PDF</button><button class="o" data-a="copy">Copiază ca text</button></div><p id="pst" class="s" role="status"></p></div></div>
+<section class="b w st" id="flags"></section>
+<section class="b w st"><h2>Ce va vedea medicul</h2><div id="rep" class="st"></div></section>
+<section class="b w st"><h2>Întrebări și analize de discutat</h2><p class="m s">Cele bifate intră în raport. Le-am bifat pe cele care se potrivesc cu ce ai notat.</p><div id="qs" class="g2 q"></div></section>
+</div>
+
+<div id="ingrijire" class="v" hidden>
+<style>.orb{width:min(230px,62vw);aspect-ratio:1;margin:18px auto;border-radius:50%;display:grid;place-items:center;text-align:center;background:light-dark(#dc3a58,#b52c4b);color:#fff;font:400 1.5rem/1.15 "Yeseva One",serif;transform:scale(.72);transition:transform 4s ease-in-out}.orb small{display:block;font:500 1rem Figtree,sans-serif}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wk b{font:400 2rem/1 "Yeseva One",serif;color:var(--leaf);display:block}</style>
+<div class="ttl"><div class="w"><h1>Îngrijire, pas cu pas</h1></div></div>
+<section class="b w g2">
+<div class="card" id="breath"><h2>Respirație lentă</h2><p>Inspiri 4 secunde, expiri 6. Bună pentru anxietatea bruscă și ca să treci mai ușor printr-un bufeu.</p><div class="orb" id="orb"><span id="orbt">Gata?</span></div><div class="row"><button class="p" data-a="br" id="brb">Începe 2 minute</button></div><p class="m s">Sincer: studiile nu arată că respirația reduce numărul bufeurilor (Menopause Society, 2023). Dacă amețești, revino la respirația ta normală.</p></div>
+<div class="card" id="kegel"><h2>Kegel ghidat</h2><div class="row" id="klv"></div><div class="orb" id="korb"><span id="kt">8 repetări</span></div><div class="row"><button class="p" data-a="kg" id="kgb">Începe seria</button></div><p class="s">Strânge ca și cum ai opri gazele și urina, fără să încordezi fesele sau să ții respirația. Relaxarea contează la fel de mult. Țintă obișnuită: 8 contracții, de 3 ori pe zi, cel puțin 3 luni. Nu exersa în timp ce urinezi.</p><p class="m s">Dacă doare sau nu ești sigură că le faci corect, cere un consult de fizioterapie pelvină.</p></div></section>
+<section class="b soft"><div class="w st"><h2>Somn: metoda CBT-I</h2><p>Terapia cognitiv-comportamentală este recomandată pentru problemele de somn din menopauză. Pașii pe care îi poți începe singură:</p><div class="g2"><div class="card"><h3>E noapte și nu dormi?</h3><ol><li>Nu te uita la ceas. Răcorește camera și schimbă stratul umed.</li><li>Dacă simți că au trecut cam 20 de minute, ridică-te din pat.</li><li>Fă ceva liniștit, la lumină slabă, fără telefon.</li><li>Întoarce-te în pat doar când ți-e somn. Repetă fără să te cerți.</li></ol></div><div class="card"><h3>În fiecare zi</h3><ol><li>Trezește-te la aceeași oră, și în weekend.</li><li>Patul e doar pentru somn și intimitate.</li><li>Pune grijile pe hârtie cu două ore înainte de culcare.</li><li>Lumină naturală dimineața, cafea doar până la prânz.</li></ol></div></div><p class="m s">Restricția de somn (scurtarea intenționată a timpului în pat) se face doar cu un specialist, mai ales dacă ai epilepsie, tulburare bipolară sau conduci mult. Sforăitul puternic cu pauze în respirație merită evaluat.</p></div></section>
+<section class="b w g2"><div class="st"><h2>Mișcare pentru mușchi și oase</h2><div class="wk" id="wk"></div><ul><li>Genuflexiuni la scaun, 2–3 serii de 8–12</li><li>Împins la perete sau de pe blat, 2–3 × 8–12</li><li>Ramat cu banda elastică, 2–3 × 8–12</li><li>Îndreptări cu greutate în mâini, 2–3 × 8–12</li><li>Ridicări pe vârfuri și stat într-un picior, 2–3 serii</li></ul><p class="m s">Crește greutatea când ultimele două repetări devin ușoare. Cu osteoporoză, fracturi, dureri în piept sau boală de inimă, stabilește programul cu medicul sau kinetoterapeutul.</p></div>
+<div class="st"><h2>Farfuria care te ajută</h2><ul><li><b>Proteine:</b> 1,0–1,2 g pe kg corp zilnic, cu 20–25 g la fiecare masă principală. Cu boală de rinichi, întreabă întâi medicul.</li><li><b>Calciu:</b> în jur de 1.000 mg pe zi, întâi din alimente: iaurt, brânză, sardine cu os, tofu cu calciu, varză kale.</li><li><b>Vitamina D:</b> 800 UI pe zi este reperul ESCEO pentru postmenopauză. Doze mari doar la recomandarea medicului.</li><li><b>Fibre:</b> în jur de 25 g pe zi: leguminoase, ovăz, legume, semințe.</li><li><b>Glicemie mai stabilă:</b> proteine și legume înaintea pâinii sau a dulcelui și 10–15 minute de mers după masă.</li></ul><p class="m s">Repere pentru proteine, calciu și vitamina D: ESCEO. Nu e un plan de slăbit și nu cere cântărirea mâncării.</p></div></section>
+</div>
+
+<div id="ghid" class="v" hidden>
+<style>.stg{display:grid;gap:4px}.stg>div{padding:16px 18px;color:#2c0a14;background:#ffdcd9}.stg>div:first-child{border-radius:16px 16px 0 0}.stg>div:last-child{border-radius:0 0 16px 16px}.stg>div:nth-child(2){background:#ff9aa0}.stg>div:nth-child(3){background:var(--sun)}.stg>div:nth-child(4){background:#6d0a25;color:#fff}.stg b{font:400 1.3rem "Yeseva One",serif;display:block}
+@media(min-width:760px){.stg{grid-template-columns:1fr 1.7fr .9fr 1.2fr}.stg>div:first-child{border-radius:16px 0 0 16px}.stg>div:last-child{border-radius:0 16px 16px 0}}</style>
+<div class="ttl"><div class="w st"><h1>Ce se întâmplă, pe înțelesul tuturor</h1><div class="stg"><div><b>Premenopauză</b>Cicluri previzibile, fără schimbări legate de tranziție.</div><div><b>Perimenopauză</b>Tranziția. Hormonii urcă și coboară, ciclul variază. Poate dura ani și se încheie la 12 luni după ultima menstruație.</div><div><b>Menopauză</b>Ziua în care se împlinesc 12 luni fără menstruație.</div><div><b>Postmenopauză</b>Toți anii de după. Contează oasele, inima și sănătatea intimă.</div></div><p id="you" class="s"></p></div></div>
+<section class="b w st"><h2>Articole scurte</h2><input type="text" id="find-a" placeholder="Caută: hormoni, somn, oase…" aria-label="Caută în articole"><div id="art"></div><p class="m s">Texte redactate de Claude pe baza ghidurilor citate la fiecare articol. Nu au fost revizuite de un medic și nu înlocuiesc consultul.</p></section>
+</div>
+</main>
+
+<style>
+#tabs{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}#tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,680px);margin:auto}
+#tabs a{text-align:center;text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;padding:8px 0 9px;min-height:60px}#tabs svg{display:block;margin:0 auto 3px;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tabs a[aria-current]{color:var(--act)}#tabs a[aria-current] svg{fill:var(--l0)}
+dialog{border:0;border-radius:22px;padding:22px;width:min(100% - 24px,560px);max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#2c0a14b0}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;display:flex;align-items:center;gap:8px;z-index:9;width:max-content;max-width:calc(100% - 24px)}#toast button{text-decoration:underline;font-weight:700}
+</style>
+<nav id="tabs" aria-label="Secțiuni"><div>
+<a href="#azi"><svg viewBox="0 0 24 24"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 5 8 2l4 1.6L16 2l-1 3"/></svg>Azi</a>
+<a href="#tipare"><svg viewBox="0 0 24 24"><path d="M4 20V13h4v7zM10 20V5h4v15zM16 20V9h4v11z"/></svg>Tipare</a>
+<a href="#medic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM12 10v7M8.500 13.500h7"/></svg>Medic</a>
+<a href="#ingrijire"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20Z"/></svg>Îngrijire</a>
+<a href="#ghid"><svg viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500Zm0 0v13"/></svg>Ghid</a></div></nav>
+<dialog id="dlg" aria-label="Fereastră"></dialog><div id="toast" role="status" hidden></div>
+
+<script src="date.js"></script>
+<script src="app.js"></script>
+</body></html>
